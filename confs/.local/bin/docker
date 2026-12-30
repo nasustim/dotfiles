@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fallback shim: delegate `docker` to `podman` when real `docker` is not earlier in PATH.
+if command -v podman >/dev/null 2>&1; then
+  exec podman "$@"
+fi
+
+echo "docker: neither docker nor podman found in PATH" >&2
+exit 127

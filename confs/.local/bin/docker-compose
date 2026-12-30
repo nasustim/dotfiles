@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fallback shim: delegate `docker-compose` to `podman-compose` when real `docker-compose` is not earlier in PATH.
+if command -v podman-compose >/dev/null 2>&1; then
+  exec podman-compose "$@"
+fi
+
+echo "docker-compose: neither docker-compose nor podman-compose found in PATH" >&2
+exit 127

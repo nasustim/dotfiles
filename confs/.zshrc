@@ -83,11 +83,6 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
   # homebrew
   alias "brew-bundle"="brew bundle dump --global --force"
   alias "brew-cleanup"="brew bundle cleanup --global --force"
-
-  # podman as docker alternative
-  if (( $+commands[podman] )) && (( ! $+commands[docker] )); then
-    alias docker="podman"
-  fi
 fi
 
 # The next line updates PATH for the Google Cloud SDK.

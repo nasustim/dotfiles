@@ -11,3 +11,5 @@ if [ -f "$HOME/.cargo/env" ]; then
 fi
 ## golang binary
 export PATH="$PATH:$GOPATH/bin"
+## local fallback shims (placed at the end of PATH so real binaries win)
+export PATH="$PATH:$HOME/.local/bin"
